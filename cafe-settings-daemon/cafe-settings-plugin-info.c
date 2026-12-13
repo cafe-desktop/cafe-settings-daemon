@@ -338,7 +338,7 @@ load_plugin_module (CafeSettingsPluginInfo *info)
         dirname = g_path_get_dirname (info->priv->file);
         g_return_val_if_fail (dirname != NULL, FALSE);
 
-        path = g_module_build_path (dirname, info->priv->location);
+        path = g_build_filename (dirname, info->priv->location, NULL);
         g_free (dirname);
         g_return_val_if_fail (path != NULL, FALSE);
 
